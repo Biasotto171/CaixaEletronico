@@ -1,0 +1,67 @@
+import java.util.Scanner;
+
+public class CaixaEletronico {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double saldo = 0.0;
+        boolean executando = true;
+     
+        while(executando){
+            System.out.println("| ===== MENU ===== |");
+            System.out.println("1) Consultar saldo");
+            System.out.println("2) Realizar deposito");
+            System.out.println("3) Realizar Saque");
+            System.out.println("4) Sair");
+            System.out.print("Selecione a opção: ");
+             
+            int opc = sc.nextInt();
+             
+            if(opc == 1){
+                 consultarSaldo(saldo);
+            }
+            else if(opc == 2){
+                 saldo = depositar(saldo, sc);
+            }
+            else if(opc == 3){
+                 saldo = sacar(saldo, sc);
+            }
+            else if(opc == 4){
+                executando = false;
+                System.out.println("Saindo.. Até logo");
+            }
+            else{
+            System.out.println("Opção Invalida!");
+            }
+        }
+        
+        sc.close();
+    }
+    
+    public static void consultarSaldo(double saldo){
+        System.out.println("Saldo Atual: "+ saldo);
+    }
+    
+    public static double depositar(double saldo, Scanner sc){
+        System.out.print("Valor do Depósito: ");
+        double valor = sc.nextDouble();
+        if (valor > 0){
+            saldo += valor;
+            System.out.println("Depósito realizado!");
+        } else {
+            System.out.println("Valor Invalido!");
+        }
+        return saldo;
+    }
+    
+    public static double sacar(double saldo, Scanner sc){
+        System.out.print("Valor do Saque: ");
+        double valor = sc.nextDouble();
+        if (valor > 0 && valor <= saldo){
+            saldo -= valor;
+            System.out.println("Saque realizado!");
+        } else {
+            System.out.println("Operação Invalida!");
+        }
+        return saldo;
+    }
+}
